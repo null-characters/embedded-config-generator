@@ -1,0 +1,88 @@
+version: 1
+rules:
+  # 基础字段
+  - path: project
+    type: string
+    required: true
+  - path: board
+    type: string
+  - path: mcu
+    type: string
+    required: true
+
+  # 功能特性
+  - path: features
+    type: map
+  - path: features.*
+    type: boolean
+
+  # 模块配置
+  - path: modules
+    type: map
+  - path: modules.*
+    type: boolean
+
+  # 外设配置
+  - path: peripherals
+    type: map
+  - path: peripherals.*
+    type: boolean
+
+  # GPIO 配置
+  - path: gpio
+    type: map
+    required: true
+  - path: gpio.*.port
+    type: string
+    required: true
+  - path: gpio.*.pin
+    type: int_or_string
+    required: true
+  - path: gpio.*.mode
+    type: string
+    required: true
+  - path: gpio.*.pull
+    type: string
+    required: true
+  - path: gpio.*.speed
+    type: string
+    required: true
+  - path: gpio.*.default
+    type: string
+    required: true
+  - path: gpio.*.init_state
+    type: string
+
+  # ADC 配置
+  - path: adc_channels
+    type: map
+  - path: adc_channels.*.channel
+    type: string
+  - path: adc_channels.*.rank
+    type: int
+  - path: adc_channels.*.sample
+    type: string
+
+  # USART 配置
+  - path: usart
+    type: array
+  - path: usart[].name
+    type: string
+  - path: usart[].baud
+    type: int
+
+  # PWM 配置
+  - path: pwm
+    type: map
+  - path: pwm.timer
+    type: string
+  - path: pwm.channel
+    type: string
+  - path: pwm.prescaler
+    type: int
+  - path: pwm.period
+    type: int
+
+  # AFIO 配置
+  - path: afio
+    type: map

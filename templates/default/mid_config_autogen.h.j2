@@ -1,0 +1,26 @@
+#ifndef __MID_CONFIG_AUTOGEN_H__
+#define __MID_CONFIG_AUTOGEN_H__
+/* Auto-generated for {{ project }}. DO NOT EDIT. */
+
+/* ======================== 模块开关宏 ======================== */
+{% for name, enabled in modules.items() %}
+#define USE_{{ name|upper }}_MODULE {{ 1 if enabled else 0 }}
+{% endfor %}
+
+/* ======================== 功能特性宏 ======================== */
+{% for name, enabled in features.items() %}
+{% if enabled %}
+#define {{ name|upper }}
+{% endif %}
+{% endfor %}
+
+/* ======================== GPIO 定义 ======================== */
+{% for name, g in gpio.items() %}
+#define {{ name }}_PORT {{ g.port }}
+#define {{ name }}_PIN  {{ g.pin }}
+{% endfor %}
+
+/* ======================== 结构体声明 ======================== */
+/* 根据实际需求在此添加结构体定义 */
+
+#endif /* __MID_CONFIG_AUTOGEN_H__ */

@@ -1,0 +1,48 @@
+#ifndef __BSP_CONFIG_AUTOGEN_H__
+#define __BSP_CONFIG_AUTOGEN_H__
+/* Auto-generated for {{ project }}. DO NOT EDIT. */
+
+/* ======================== 外设开关宏 ======================== */
+{% for name, enabled in peripherals.items() %}
+#define USE_{{ name|upper }}_PERIPH {{ 1 if enabled else 0 }}
+{% endfor %}
+
+#define USE_CONFIGGEN
+
+/* ======================== GPIO 配置结构体 ======================== */
+typedef struct {
+    void* port;
+    uint16_t pin;
+    uint8_t mode;
+    uint8_t pull;
+    uint8_t speed;
+    uint8_t default_state;
+} GpioConfig;
+
+extern GpioConfig gpio_configs[];
+
+/* ======================== USART 配置结构体 ======================== */
+#if USE_USART_PERIPH
+typedef struct {
+    void* instance;
+    uint32_t baud_rate;
+} UsartConfig;
+extern UsartConfig usart_configs[];
+extern const uint8_t usart_configs_count;
+#endif
+
+/* ======================== ADC 配置结构体 ======================== */
+#if USE_ADC_PERIPH
+typedef struct {
+    const char* name;
+    uint32_t channel;
+    uint8_t rank;
+    uint32_t sampling_time;
+} AdcChannelConfig;
+extern AdcChannelConfig adc_channels[];
+#endif
+
+/* ======================== 初始化函数 ======================== */
+extern void bsp_config_init(void);
+
+#endif /* __BSP_CONFIG_AUTOGEN_H__ */

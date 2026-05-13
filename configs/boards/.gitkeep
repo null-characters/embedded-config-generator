@@ -1,0 +1,7 @@
+# 此目录用于存放板级配置文件
+# 文件命名规范: <BOARD_NAME>.board.yml
+#
+# 示例:
+#   my_board.board.yml
+#
+# 请参考 examples/example_project/ 目录下的示例文件

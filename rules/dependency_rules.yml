@@ -1,0 +1,40 @@
+version: 1
+# 模块默认值
+module_defaults:
+  led: false
+  key: false
+  uart: false
+  adc: false
+  pwm: false
+
+# 外设默认值
+peripheral_defaults:
+  tim: false
+  usart: false
+  adc: false
+  dma: false
+  pwm: false
+  iwdg: false
+
+# 当配置中缺少 modules/peripherals 时的默认行为
+default_enable_when_missing:
+  modules: false
+  peripherals: false
+
+# Feature 推导规则
+feature_implies:
+  use_uart:
+    modules: [uart]
+    peripherals: [usart]
+  use_pwm:
+    modules: [pwm]
+    peripherals: [tim, pwm]
+
+# 模块依赖推导规则
+module_implies:
+  uart:
+    peripherals: [usart]
+  pwm:
+    peripherals: [tim, pwm]
+  adc:
+    peripherals: [adc]

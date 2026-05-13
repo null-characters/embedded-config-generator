@@ -1,0 +1,35 @@
+#include "bsp_config_autogen.h"
+
+/* ======================== GPIO 配置 ======================== */
+GpioConfig gpio_configs[] = {
+{% for name, g in gpio.items() %}
+    { {{ g.port }}, {{ g.pin }}, {{ g.mode }}, {{ g.pull }}, {{ g.speed }}, {{ g.default }} }{% if not loop.last %},{% endif %}
+{% endfor %}
+};
+
+#if USE_USART_PERIPH
+/* USART 配置 */
+UsartConfig usart_configs[] = {
+{% for u in usart %}
+    { {{ u.name }}, {{ u.baud }} }{% if not loop.last %},{% endif %}
+{% endfor %}
+};
+const uint8_t usart_configs_count = sizeof(usart_configs) / sizeof(usart_configs[0]);
+#endif
+
+#if USE_ADC_PERIPH
+/* ADC 配置 */
+AdcChannelConfig adc_channels[] = {
+{% for name, ch in adc_channels.items() %}
+    { "{{ name }}", {{ ch.channel }}, {{ ch.rank }}, {{ ch.sample }} }{% if not loop.last %},{% endif %}
+{% endfor %}
+};
+#endif
+
+/* ======================== 初始化函数 ======================== */
+void bsp_config_init(void)
+{
+    /* GPIO 初始化 - 根据实际 BSP 实现 */
+    /* USART 初始化 - 根据实际 BSP 实现 */
+    /* ADC 初始化 - 根据实际 BSP 实现 */
+}

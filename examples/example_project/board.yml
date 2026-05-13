@@ -1,0 +1,60 @@
+# 示例板级配置文件
+# 展示如何定义硬件资源
+
+board: example_board
+mcu: STM32F103C8
+
+# GPIO 引脚配置
+gpio:
+  GPIO_NAME_LED_RED:
+    port: GPIOA
+    pin: 5
+    mode: GPIO_MODE_OUTPUT_PP
+    pull: GPIO_NOPULL
+    speed: GPIO_SPEED_FREQ_LOW
+    default: GPIO_PIN_RESET
+    init_state: GPIO_PIN_SET
+
+  GPIO_NAME_LED_GREEN:
+    port: GPIOA
+    pin: 6
+    mode: GPIO_MODE_OUTPUT_PP
+    pull: GPIO_NOPULL
+    speed: GPIO_SPEED_FREQ_LOW
+    default: GPIO_PIN_RESET
+
+  GPIO_NAME_BUTTON:
+    port: GPIOC
+    pin: 13
+    mode: GPIO_MODE_INPUT
+    pull: GPIO_PULLUP
+    speed: GPIO_SPEED_FREQ_MEDIUM
+    default: GPIO_PIN_RESET
+
+  GPIO_NAME_UART1_TX:
+    port: GPIOA
+    pin: 9
+    mode: GPIO_MODE_AF_PP
+    pull: GPIO_NOPULL
+    speed: GPIO_SPEED_FREQ_HIGH
+    default: GPIO_PIN_RESET
+
+  GPIO_NAME_UART1_RX:
+    port: GPIOA
+    pin: 10
+    mode: GPIO_MODE_INPUT
+    pull: GPIO_PULLUP
+    speed: GPIO_SPEED_FREQ_HIGH
+    default: GPIO_PIN_RESET
+
+# USART 配置
+usart:
+  - name: USART1
+    baud: 115200
+
+# ADC 通道配置
+adc_channels:
+  vbat:
+    channel: ADC_CHANNEL_1
+    rank: 1
+    sample: ADC_SAMPLETIME_28CYCLES_5

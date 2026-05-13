@@ -1,0 +1,7 @@
+# 此目录用于存放项目配置文件
+# 文件命名规范: <PROJECT_NAME>.project.yml
+#
+# 示例:
+#   my_project.project.yml
+#
+# 请参考 examples/example_project/ 目录下的示例文件

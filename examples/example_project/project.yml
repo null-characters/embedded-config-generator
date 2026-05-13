@@ -1,0 +1,22 @@
+# 示例项目配置文件
+# 展示如何定义项目特性和模块
+
+project: example_project
+board_file: board.yml
+
+# 功能特性开关
+features:
+  use_uart: true
+  use_pwm: false
+
+# 业务模块开关
+modules:
+  led: true
+  key: true
+  uart: true
+
+# 外设使能
+peripherals:
+  usart: true
+  adc: true
+  tim: false
