@@ -74,6 +74,8 @@ modules:
 | ⚠️ **资源冲突检测** | GPIO/ADC/USART 冲突自动报警 |
 | 📦 **Overlay 叠加** | 小改版差异配置，避免复制整套文件 |
 
+> 📖 **方案对比分析**：详见 [docs/COMPARISON.md](docs/COMPARISON.md)，对比手写配置、ConfigGen、Zephyr DeviceTree、STM32CubeMX 等方案的优劣。
+
 ---
 
 ## 快速开始
